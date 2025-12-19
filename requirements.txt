@@ -1,0 +1,6 @@
+flask==3.0.0
+pyngrok==7.0.0
+nnsight==0.2.0
+transformers==4.36.0
+torch==2.1.0
+pandas==2.1.0
