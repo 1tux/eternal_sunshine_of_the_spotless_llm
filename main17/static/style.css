@@ -135,9 +135,9 @@ body.dark-theme .container {
     border-right: 2px solid var(--sage-green);
     display: flex;
     flex-direction: column;
-    overflow: hidden;
     position: relative;
     transition: all 0.3s ease;
+    overflow-y: scroll;
 }
 
 body.dark-theme .sidebar {
@@ -172,7 +172,6 @@ body.dark-theme .control-section {
 
 .entity-list-container {
     flex: 1;
-    min-height: 0;
     padding-right: 8px;
 }
 
@@ -304,7 +303,6 @@ input[type="range"]::-webkit-slider-thumb {
     margin-bottom: 12px;
     border: 2px solid transparent;
     transition: all 0.2s;
-    overflow: hidden;
 }
 
 body.dark-theme .entity-item {
