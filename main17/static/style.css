@@ -172,7 +172,6 @@ body.dark-theme .control-section {
 
 .entity-list-container {
     flex: 1;
-    overflow-y: scroll;
     min-height: 0;
     padding-right: 8px;
 }
@@ -803,6 +802,7 @@ body.dark-theme .code-header h3 {
         z-index: 2000;
         transition: left 0.3s ease;
         box-shadow: 2px 0 20px rgba(0,0,0,0.5);
+	overflow-y: scroll;
     }
     
     .sidebar.mobile-open {

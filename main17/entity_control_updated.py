@@ -192,7 +192,7 @@ def find_entity_neuron(entity_name, question_template="What is {}'s occupation?"
             top_neurons = torch.topk(act_values, k=20).indices.tolist()
             
             for neuron_id in top_neurons:
-                with model.generate(question, remote=False, max_new_tokens=30):
+                with model.generate(question, remote=False, max_new_tokens=30, do_sample=False):
                     target_layer.down_proj.input[0, entity_pos, neuron_id] *= test_factor
                     ablated_output = model.generator.output.save()
                 
@@ -224,7 +224,7 @@ def generate_response(prompt, entity_ablations):
     
     try:
         if not entity_ablations:
-            with model.generate(prompt, remote=False, max_new_tokens=100):
+            with model.generate(prompt, remote=False, max_new_tokens=100, do_sample=False):
                 output = model.generator.output.save()
             response = model.tokenizer.decode(output[0], skip_special_tokens=True)
             return response[len(prompt):].strip()
@@ -254,7 +254,7 @@ def generate_response(prompt, entity_ablations):
                         layer_ablations[layer] = []
                     layer_ablations[layer].append((i, neuron, factor))
         
-        with model.generate(prompt, remote=False, max_new_tokens=100) as generator:
+        with model.generate(prompt, remote=False, max_new_tokens=100, do_sample=False) as generator:
             for layer, ablations in layer_ablations.items():
                 target_layer = model.model.layers[layer].mlp
                 for pos, neuron, factor in ablations:

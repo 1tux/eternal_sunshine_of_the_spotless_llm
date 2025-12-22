@@ -133,7 +133,7 @@ copyCodeBtn.addEventListener('click', () => {
 // Initialize entity factors
 entities.forEach(entity => {
     const saved = localStorage.getItem(`factor_${entity}`);
-    entityFactors[entity] = saved ? parseFloat(saved) : -0.35;
+    entityFactors[entity] = saved ? parseFloat(saved) : -2;
 });
 
 // Find new entity neuron
@@ -162,7 +162,7 @@ findNeuronBtn.addEventListener('click', async () => {
         
         if (data.success) {
             entities.push(entityName);
-            entityFactors[entityName] = -0.35;
+            entityFactors[entityName] = -2;
             addEntityToList(entityName);
             
             document.getElementById('newEntityName').value = '';
