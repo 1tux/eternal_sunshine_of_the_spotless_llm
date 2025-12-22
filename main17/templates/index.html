@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entity Knowledge Control Demo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- <button class="theme-toggle" id="themeToggle">🌙</button> -->
+    <button class="mobile-toggle" id="mobileToggle">☰</button>
+    <div class="mobile-overlay" id="mobileOverlay"></div>
+    
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <h3>Discovering Entity Neuron...</h3>
+            <p>This may take 30-60 seconds</p>
+        </div>
+    </div>
+    
+    <!-- Export Modal -->
+    <div class="modal-overlay" id="exportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Export Ablated Model</h2>
+                <button class="modal-close" id="closeExportModal">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="export-form">
+                    <label for="modelName">Model Name:</label>
+                    <input type="text" id="modelName" placeholder="ablated-qwen-2.5-7b" value="ablated-qwen-2.5-7b" />
+                    
+                    <div class="export-info">
+                        <p><strong>Selected Ablations:</strong></p>
+                        <div id="exportAblationsList"></div>
+                    </div>
+                    
+                    <button class="btn-primary" id="generateCodeBtn">Generate Export Code</button>
+                </div>
+                
+                <div class="code-output" id="codeOutput" style="display: none;">
+                    <div class="code-header">
+                        <h3>Copy this code to Google Colab:</h3>
+                        <button class="btn-copy" id="copyCodeBtn">📋 Copy Code</button>
+                    </div>
+                    <pre><code id="exportCode"></code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="sidebar" id="sidebar">
+            <button class="mobile-close" id="mobileClose">✕</button>
+            <h2>Entity Knowledge Control</h2>
+            
+            <div class="control-section">
+                <h3>Discover New Entity</h3>
+                <div class="add-entity-form">
+                    <input type="text" id="newEntityName" placeholder="Entity name (e.g., Elon Musk)" />
+                    <button class="btn-primary" id="findNeuronBtn">Find & Save Neuron</button>
+                </div>
+            </div>
+            
+            <div class="control-section" style="background: linear-gradient(135deg, rgba(102,126,234,0.1) 0%, rgba(118,75,162,0.1) 100%);">
+                <button class="btn-export" id="openExportBtn">
+                    🚀 Export Model to HuggingFace
+                </button>
+                <p style="font-size: 11px; color: #6c757d; margin-top: 8px; text-align: center;">
+                    Create a permanent ablated model
+                </p>
+            </div>
+            
+            <h2 style="margin: 15px 0 10px 0;">Entities</h2>
+            <div class="entity-list-container">
+                <div id="entityList"></div>
+            </div>
+            
+            <div class="stats">
+                <div class="stats-item">
+                    <span>Entities Ablated:</span>
+                    <span class="stats-value" id="ablatedCount">0</span>
+                </div>
+                <div class="stats-item">
+                    <span>Messages Sent:</span>
+                    <span class="stats-value" id="messageCount">0</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="chat-container">
+            <div class="chat-header">
+                <h1>Entity Knowledge Control</h1>
+                <p>Chat with AI while selectively removing entity knowledge</p>
+            </div>
+            
+            <div class="messages" id="messages">
+            </div>
+            
+            <div class="input-container">
+                <button class="btn-reset" id="resetBtn">Reset</button>
+                <input type="text" id="userInput" placeholder="Ask me anything..." />
+                <button id="sendBtn">Send</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Pass entity data from Flask to JavaScript
+        const ENTITIES = {{ entities|tojson }};
+    </script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
